@@ -1,0 +1,54 @@
+<!Doctype html>
+<html lang='en'>
+    <head>
+        <meta charset='utf-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1'>
+        <title> {% block title %} Smart Task {% endblock %}</title>
+    </head>
+    <body>
+        <header>
+            <h1>Smart Task</h1>
+            <nav>
+                {% block nav %}
+                <ul>
+                    <li><a href='#'>Home</a></li> 
+                    {% if user.is_authenticate %}
+                        {% if user.is_admin}    
+                            <li><a href='#'>Admin Dashboard</a></li>
+                            <li><a href='#'>User Management</a></li>
+                            <li><a href='/index'>Logout</a></li>
+                        {% else %}
+                            <li><a href='#'>Tasks</a></li>
+                            <li><a href='#'>Plans</a></li>      
+                            <li><a href='#'>Dashboard</a></li> <!-- User summary completions and procastinations -->
+                            <li><a href='#'>Profile</a></li>  <!-- User details edit and update -->
+                            <li><a href='#'>Settings</a></li> <!-- UI color changes -->
+                            <li><a href='/index'>Logout</a></li>
+                        {% endif %}
+                    {% else %}
+                        <li><a href='#'>SignIn</a></li>
+                        <li><a href='#'>SignUp</a></li>
+                    {% endif %}   
+                </ul>
+                {% endblock %}
+            </nav>
+        </header>
+        <main> 
+            {% block content %}
+            <h1>Welcome to Smart Task!</h1>
+            <p>This is the home page of the Smart Task application.</p>
+            <p>Use the navigation menu to access different features of the app.</p>
+            {% endblock %}
+        </main>
+        {% block footer %}
+        <footer>
+            <p>&copy; 2026 Smart Task. All rights reserved.</p>
+            <p>Contact us: <a href='mailto:smarttask@gmail.com'>smarttask@gmail.com</a></p>
+        </footer>
+        {% endblock %}
+    </body>
+</html>
+
+
+
+    
